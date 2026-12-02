@@ -186,11 +186,11 @@ class Inconsistencies:
 
             # -------------------work and finance related inconsistencies---------------
             # income > 300K
-            if "PINCP" in fl and not (r["PINCP"] == 'N') and float(r["PINCP"]) > 3000000:
+            if "PINCP" in fl and not (r["PINCP"] == 'N') and float(r["PINCP"]) > 300000:
                 if "POVPIP" in fl and not (r["POVPIP"] == "501"):
                     ic_dict["wealthy_poor_POVPIP"].append(i)
                 if "PINCP_DECILE" in fl and not (int(r["PINCP_DECILE"]) > 1):
-                    ic_dict["wealthy_poor_POVPIP"].append(i)
+                    ic_dict["wealthy_poor_DECILE"].append(i)
 
             # this currently just checks null value agreement,
             # if one is null the other should be too
