@@ -182,6 +182,10 @@ class Inconsistencies:
                         "DPHY" in fl and (r["DPHY"] == 'N')) or (
                         "DREM" in fl and (r["DREM"] == 'N')):
                     ic_dict["adult_N"].append(i)
+            elif ("AGEP" in fl and r["AGEP"] == 15 and "MSP" in fl
+                  and isinstance(r["MSP"], str) and r["MSP"] == 'N'):
+                # SDNist encodes the ACS not-applicable MSP value as 'N'.
+                ic_dict["adult_N"].append(i)
 
 
             # -------------------work and finance related inconsistencies---------------
