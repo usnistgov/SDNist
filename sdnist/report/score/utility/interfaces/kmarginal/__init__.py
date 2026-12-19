@@ -291,8 +291,12 @@ class KMarginalReport:
             relative_path(save_data_frame(subsample_comparison,
                                           output_directory,
                                           'err_comparison'))
+        # subsample_equivalent is already a percent (20 for 20%)
         k_marg_rd['sub_sampling_percent_equivalent'] = (
-            int(subsample_equivalent * 100))
+            int(subsample_equivalent))
+        # pre-2.5.0 name, kept so older consumers keep working
+        k_marg_rd['sub_sampling_equivalent'] = (
+            int(subsample_equivalent))
         k_marg_rd['k_marginal_score'] = self.kmarginal_score
 
         self.rd.add('k_marginal', {
